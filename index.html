@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <!-- Login screen -->
+    <section id="login-screen">
+      <h1>Todo</h1>
+      <form id="login-form">
+        <input
+          id="username-input"
+          type="text"
+          placeholder="Enter your name…"
+          autocomplete="username"
+          maxlength="50"
+        />
+        <button type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <!-- App screen -->
+    <section id="app-screen" hidden>
+      <header id="app-header">
+        <h1>Todo</h1>
+        <button id="logout-btn" type="button">Sign out</button>
+      </header>
+      <p id="greeting"></p>
+      <form id="todo-form">
+        <input
+          id="todo-input"
+          type="text"
+          placeholder="Add a task…"
+          autocomplete="off"
+          maxlength="200"
+        />
+        <button type="submit">Add</button>
+      </form>
+      <ul id="todo-list"></ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
