@@ -1,5 +1,6 @@
 const STORAGE_KEY = 'todos';
 const USER_KEY = 'username';
+const DARK_KEY = 'darkMode';
 
 // --- Auth ---
 
@@ -128,7 +129,23 @@ function showLogin() {
   document.getElementById('app-screen').hidden = true;
 }
 
+// --- Dark mode ---
+
+function applyDarkMode(enabled) {
+  document.body.classList.toggle('dark', enabled);
+  const btn = document.getElementById('dark-mode-btn');
+  if (btn) btn.textContent = enabled ? '🌙' : '☀️';
+}
+
+function toggleDarkMode() {
+  const enabled = !document.body.classList.contains('dark');
+  localStorage.setItem(DARK_KEY, enabled ? '1' : '0');
+  applyDarkMode(enabled);
+}
+
 // --- Boot ---
+
+applyDarkMode(localStorage.getItem(DARK_KEY) === '1');
 
 const username = loadUsername();
 if (username) {
@@ -146,6 +163,8 @@ document.getElementById('login-form').addEventListener('submit', (e) => {
     showApp(name);
   }
 });
+
+document.getElementById('dark-mode-btn').addEventListener('click', toggleDarkMode);
 
 document.getElementById('logout-btn').addEventListener('click', () => {
   clearUsername();
