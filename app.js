@@ -81,6 +81,9 @@ function renderTodos(todos) {
 
     list.appendChild(li);
   });
+
+  const clearBtn = document.getElementById('clear-completed-btn');
+  clearBtn.hidden = !todos.some((t) => t.done);
 }
 
 function addTodo(text) {
@@ -113,6 +116,12 @@ function undoDelete(id) {
   clearTimeout(pendingDeletes.get(id));
   pendingDeletes.delete(id);
   renderTodos(loadTodos());
+}
+
+function clearCompleted() {
+  const todos = loadTodos().filter((t) => !t.done);
+  saveTodos(todos);
+  renderTodos(todos);
 }
 
 // --- Screens ---
@@ -165,6 +174,8 @@ document.getElementById('login-form').addEventListener('submit', (e) => {
 });
 
 document.getElementById('dark-mode-btn').addEventListener('click', toggleDarkMode);
+
+document.getElementById('clear-completed-btn').addEventListener('click', clearCompleted);
 
 document.getElementById('logout-btn').addEventListener('click', () => {
   clearUsername();
